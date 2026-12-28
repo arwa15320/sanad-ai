@@ -1,10 +1,14 @@
 import html
+import os
+import re
 
-import requests
 import streamlit as st
+from dotenv import load_dotenv
+
+from src.sanad_core import SanadEngine
 
 
-API_URL = "http://127.0.0.1:8000/ask"
+load_dotenv()
 
 ABSTENTION_ANSWERS = {
     "لا توجد إجابة كافية في المواد المتاحة حاليًا.",
@@ -17,6 +21,21 @@ EXAMPLE_QUESTIONS = [
     "ما تعريف عقد البيع؟",
     "What is a contract of sale?",
 ]
+
+
+def get_gemini_api_key() -> str:
+    try:
+        secret_key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        secret_key = ""
+
+    return secret_key or os.getenv("GEMINI_API_KEY", "")
+
+
+@st.cache_resource(show_spinner="Sanad بيجهز مواد القانون...")
+def get_engine(gemini_api_key: str) -> SanadEngine:
+    return SanadEngine(gemini_api_key)
+
 
 st.set_page_config(
     page_title="Sanad AI",
@@ -183,6 +202,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+gemini_api_key = get_gemini_api_key()
+if not gemini_api_key:
+    st.error("GEMINI_API_KEY مش موجود في إعدادات التطبيق.")
+    st.stop()
+
+engine = get_engine(gemini_api_key)
+
 if "question" not in st.session_state:
     st.session_state.question = ""
 
@@ -217,18 +243,9 @@ if ask_clicked:
     else:
         with st.spinner("Sanad بيدور في مواد القانون..."):
             try:
-                response = requests.post(
-                    API_URL,
-                    json={"question": question.strip()},
-                    timeout=60,
-                )
-                response.raise_for_status()
-                result = response.json()
-            except requests.RequestException as error:
-                st.error(
-                    "مش قادر أوصل لخدمة Sanad. "
-                    "اتأكد إن FastAPI شغال على المنفذ 8000."
-                )
+                result = engine.ask(question)
+            except Exception as error:
+                st.error("حصلت مشكلة أثناء تجهيز الإجابة. جرّب تاني بعد شوية.")
                 st.caption(str(error))
             else:
                 answer = result["answer"].strip()
@@ -241,10 +258,16 @@ if ask_clicked:
                     '<div class="section-title">الإجابة</div>',
                     unsafe_allow_html=True,
                 )
+                answer_html = html.escape(answer).replace("\n", "<br>")
+                answer_html = re.sub(
+                    r"\*\*(.+?)\*\*",
+                    r"<strong>\1</strong>",
+                    answer_html,
+                )
                 st.markdown(
                     f"""
                     <div class="answer-card {answer_class}">
-                        {html.escape(answer)}
+                        {answer_html}
                     </div>
                     """,
                     unsafe_allow_html=True,
