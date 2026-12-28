@@ -15,26 +15,24 @@ from sentence_transformers import SentenceTransformer
 
 load_dotenv()
 
-app = FastAPI(title="Sanad AI")
+chunks_path = Path("data/processed/chunks_all.jsonl")
+embeddings_path = Path("data/processed/embeddings_all.npz")
 
 chunks = [
     json.loads(line)
-    for line in Path("data/processed/chunks_100.jsonl")
-    .read_text(encoding="utf-8")
-    .splitlines()
+    for line in chunks_path.read_text(encoding="utf-8").splitlines()
     if line.strip()
 ]
 
-cache = np.load("data/processed/embeddings_100.npz")
-embeddings_ar = cache["embeddings_ar"]
-embeddings_en = cache["embeddings_en"]
+embedding_data = np.load(embeddings_path)
+arabic_embeddings = embedding_data["arabic_embeddings"]
+english_embeddings = embedding_data["english_embeddings"]
 
 embedding_model = SentenceTransformer("intfloat/multilingual-e5-small")
-gemini_client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 
-def tokenize(text):
-    text = text.lower()
+def tokenize_arabic(text):
     text = re.sub(r"[\u064b-\u0652]", "", text)
     text = text.replace("إ", "ا").replace("أ", "ا").replace("آ", "ا")
     text = text.replace("ى", "ي").replace("ة", "ه")
@@ -42,12 +40,63 @@ def tokenize(text):
     return text.split()
 
 
-bm25_ar = BM25Okapi([tokenize(chunk["text_ar"]) for chunk in chunks])
-bm25_en = BM25Okapi([tokenize(chunk["text_en"]) for chunk in chunks])
+def tokenize_english(text):
+    text = text.lower()
+    text = re.sub(r"[^\w\s]", " ", text)
+    return text.split()
+
+
+arabic_bm25 = BM25Okapi([
+    tokenize_arabic(chunk["text_ar"]) for chunk in chunks
+])
+english_bm25 = BM25Okapi([
+    tokenize_english(chunk["text_en"]) for chunk in chunks
+])
+
+app = FastAPI(title="Sanad AI")
 
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3)
+
+
+def retrieve(question, language, top_k=5):
+    if language == "ar":
+        bm25_scores = arabic_bm25.get_scores(tokenize_arabic(question))
+        chunk_embeddings = arabic_embeddings
+    else:
+        bm25_scores = english_bm25.get_scores(tokenize_english(question))
+        chunk_embeddings = english_embeddings
+
+    question_embedding = embedding_model.encode(
+        [f"query: {question}"],
+        normalize_embeddings=True,
+    )[0]
+    embedding_scores = chunk_embeddings @ question_embedding
+
+    bm25_ranking = np.argsort(bm25_scores)[::-1][:20]
+    embedding_ranking = np.argsort(embedding_scores)[::-1][:20]
+
+    fused_scores = {}
+    rrf_k = 5
+    embedding_weight = 2
+
+    for rank, index in enumerate(bm25_ranking, start=1):
+        fused_scores[index] = fused_scores.get(index, 0) + 1 / (rrf_k + rank)
+
+    for rank, index in enumerate(embedding_ranking, start=1):
+        fused_scores[index] = (
+            fused_scores.get(index, 0)
+            + embedding_weight / (rrf_k + rank)
+        )
+
+    best_indexes = sorted(
+        fused_scores,
+        key=lambda index: fused_scores[index],
+        reverse=True,
+    )[:top_k]
+
+    return [chunks[index] for index in best_indexes]
 
 
 @app.get("/health")
@@ -55,61 +104,33 @@ def health():
     return {
         "status": "ok",
         "chunks": len(chunks),
+        "corpus_version": "v1-all-1149-clean",
     }
 
 
 @app.post("/ask")
 def ask(request: AskRequest):
-    start_total = time.time()
+    total_start = time.time()
     question = request.question.strip()
+    language = "ar" if re.search(r"[\u0600-\u06ff]", question) else "en"
 
-    is_arabic = bool(re.search(r"[\u0600-\u06ff]", question))
-    text_field = "text_ar" if is_arabic else "text_en"
-    bm25 = bm25_ar if is_arabic else bm25_en
-    chunk_embeddings = embeddings_ar if is_arabic else embeddings_en
+    retrieval_start = time.time()
+    evidence = retrieve(question, language)
+    retrieval_seconds = time.time() - retrieval_start
 
-    start_retrieval = time.time()
-
-    bm25_ranking = np.argsort(
-        bm25.get_scores(tokenize(question))
-    )[::-1]
-
-    question_embedding = embedding_model.encode(
-        [f"query: {question}"],
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )[0]
-    embedding_ranking = np.argsort(
-        chunk_embeddings @ question_embedding
-    )[::-1]
-
-    scores = np.zeros(len(chunks))
-
-    for rank, index in enumerate(bm25_ranking[:20], start=1):
-        scores[index] += 1 / (5 + rank)
-
-    for rank, index in enumerate(embedding_ranking[:20], start=1):
-        scores[index] += 2 / (5 + rank)
-
-    top_indexes = np.argsort(scores)[::-1][:5]
-    evidence = [chunks[index] for index in top_indexes]
-    retrieval_seconds = time.time() - start_retrieval
-
-    evidence_text = "\n\n".join(
-        f"[Article {chunk['article_number']}, "
-        f"PDF page {chunk['pdf_page_start']}]\n"
-        f"{chunk[text_field]}"
-        for chunk in evidence
-    )
-
-    if is_arabic:
+    if language == "ar":
+        evidence_text = "\n\n".join(
+            f"المادة {chunk['article_number']} "
+            f"(صفحة PDF {chunk['pdf_page_start']}):\n{chunk['text_ar']}"
+            for chunk in evidence
+        )
         prompt = f"""
-أنت مساعد بحث قانوني. أجب عن السؤال باستخدام الأدلة التالية فقط.
-لا تستخدم أي معلومة من خارج الأدلة.
-اذكر رقم المادة ورقم الصفحة بعد كل معلومة مهمة.
-إذا كانت الأدلة غير كافية، قل فقط:
-"لا توجد إجابة كافية في المواد المتاحة حاليًا."
-لا تقدم استشارة قانونية شخصية.
+أنت مساعد بحث في القانون المدني المصري.
+أجب عن السؤال باستخدام الأدلة التالية فقط.
+اذكر رقم المادة وصفحة PDF بعد كل معلومة مهمة.
+إذا لم تكن الأدلة كافية، قل فقط:
+لا توجد إجابة كافية في المواد المتاحة حاليًا.
+لا تقدم نصيحة قانونية شخصية.
 
 السؤال:
 {question}
@@ -118,12 +139,17 @@ def ask(request: AskRequest):
 {evidence_text}
 """
     else:
+        evidence_text = "\n\n".join(
+            f"Article {chunk['article_number']} "
+            f"(PDF page {chunk['pdf_page_start']}):\n{chunk['text_en']}"
+            for chunk in evidence
+        )
         prompt = f"""
-You are a legal research assistant. Answer the question using only the evidence below.
-Do not use outside knowledge.
+You are a research assistant for the Egyptian Civil Code.
+Answer the question using only the evidence below.
 Cite the article number and PDF page after every important claim.
 If the evidence is insufficient, say only:
-"There is not enough evidence in the currently available articles."
+There is not enough information in the available articles.
 Do not provide personalized legal advice.
 
 Question:
@@ -133,24 +159,25 @@ Evidence:
 {evidence_text}
 """
 
-    start_generation = time.time()
+    generation_start = time.time()
     response = gemini_client.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=prompt,
     )
-    generation_seconds = time.time() - start_generation
+    generation_seconds = time.time() - generation_start
 
     return {
         "answer": response.text,
-        "language": "ar" if is_arabic else "en",
+        "language": language,
         "sources": [
             {
                 "article_number": chunk["article_number"],
-                "pdf_page": chunk["pdf_page_start"],
+                "pdf_page_start": chunk["pdf_page_start"],
+                "pdf_page_end": chunk["pdf_page_end"],
             }
             for chunk in evidence
         ],
         "retrieval_seconds": round(retrieval_seconds, 2),
         "generation_seconds": round(generation_seconds, 2),
-        "total_seconds": round(time.time() - start_total, 2),
+        "total_seconds": round(time.time() - total_start, 2),
     }
