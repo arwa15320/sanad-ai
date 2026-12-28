@@ -1,0 +1,22 @@
+[
+  {
+    "find": "فيها علي شرط الأهلية للزواج",
+    "replace": "فيما عدا شرط الأهلية للزواج",
+    "reason": "Checked visually against PDF page 3"
+  },
+  {
+    "find": "قانون الشخص التي تجب حمايته",
+    "replace": "قانون الشخص الذي تجب حمايته",
+    "reason": "Checked visually against PDF page 3"
+  },
+  {
+    "find": "الترول عن أهليته",
+    "replace": "النزول عن أهليته",
+    "reason": "Embedded PDF text error in Article 48"
+  },
+  {
+    "find": "الترول عن حريته",
+    "replace": "النزول عن حريته",
+    "reason": "Embedded PDF text error in Article 49"
+  }
+]

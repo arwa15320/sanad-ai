@@ -1,0 +1,17 @@
+{
+  "document_id": "egyptian-civil-code-sadanykhalifa-1576751803",
+  "title": "Egyptian Civil Code (bilingual Arabic-English PDF)",
+  "source_url": "https://sadanykhalifa.com/uploads/Laws/1576751803.pdf",
+  "publisher_or_edition": "unknown",
+  "usage_terms": "unknown - verify before public redistribution",
+  "amendment_status": "unknown - do not claim current law without verification",
+  "downloaded_at": "2026-12-27",
+  "local_raw_path": "data/raw/egyptian-civil-code.pdf",
+  "sha256": "2d6419fb262dab712f7bf5f6e31834bea74fbcf03b78ae081dd35d156915eebf",
+  "pages": 170,
+  "languages": ["ar", "en"],
+  "layout": "English left column, Arabic right column",
+  "article_range_observed": "1-1149",
+  "repealed_ranges_observed": ["54-80", "389-417"],
+  "corpus_version": "v0-raw-inspection"
+}
