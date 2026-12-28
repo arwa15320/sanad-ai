@@ -4,6 +4,10 @@ Sanad AI is a bilingual Arabic/English research assistant for the Egyptian Civil
 
 > Sanad AI is a document research assistant. It is not a substitute for legal advice.
 
+## Live Demo
+
+Try Sanad AI here: https://sanad-ai-15320.streamlit.app/
+
 ## Highlights
 
 - Arabic and English questions
@@ -232,4 +236,3 @@ For the out-of-scope question, Sanad AI should abstain instead of inventing an a
 - Add Docker support
 - Add monitoring and tracing
 - Verify doubtful articles against another authoritative Civil Code copy
-- Deploy a public demo
