@@ -60,7 +60,7 @@ class AskRequest(BaseModel):
     question: str = Field(min_length=3)
 
 
-def retrieve(question, language, top_k=5):
+def hybrid_ranking(question, language):
     if language == "ar":
         bm25_scores = arabic_bm25.get_scores(tokenize_arabic(question))
         chunk_embeddings = arabic_embeddings
@@ -74,29 +74,76 @@ def retrieve(question, language, top_k=5):
     )[0]
     embedding_scores = chunk_embeddings @ question_embedding
 
-    bm25_ranking = np.argsort(bm25_scores)[::-1][:20]
-    embedding_ranking = np.argsort(embedding_scores)[::-1][:20]
+    bm25_ranking = list(np.argsort(bm25_scores)[::-1][:20])
+    embedding_ranking = list(np.argsort(embedding_scores)[::-1][:20])
 
     fused_scores = {}
-    rrf_k = 5
-    embedding_weight = 2
-
     for rank, index in enumerate(bm25_ranking, start=1):
-        fused_scores[index] = fused_scores.get(index, 0) + 1 / (rrf_k + rank)
-
+        fused_scores[index] = fused_scores.get(index, 0) + 1 / (5 + rank)
     for rank, index in enumerate(embedding_ranking, start=1):
         fused_scores[index] = (
-            fused_scores.get(index, 0)
-            + embedding_weight / (rrf_k + rank)
+            fused_scores.get(index, 0) + 2 / (5 + rank)
         )
 
-    best_indexes = sorted(
+    return sorted(
         fused_scores,
         key=lambda index: fused_scores[index],
         reverse=True,
-    )[:top_k]
+    )
 
-    return [chunks[index] for index in best_indexes]
+
+def combine_rankings(rankings):
+    fused_scores = {}
+    for ranking in rankings:
+        for rank, index in enumerate(ranking[:20], start=1):
+            fused_scores[index] = (
+                fused_scores.get(index, 0) + 1 / (5 + rank)
+            )
+    return sorted(
+        fused_scores,
+        key=lambda index: fused_scores[index],
+        reverse=True,
+    )
+
+
+def generate_arabic_variants(question):
+    prompt = f"""
+حوّل السؤال التالي إلى 3 أسئلة مختلفة بالفصحى القانونية.
+كل سؤال في سطر مستقل.
+حافظ على المعنى نفسه في الأسئلة الثلاثة.
+استخدم مصطلحات قانونية مختلفة في كل صياغة إن أمكن.
+لا تكتب شرحًا ولا إجابة ولا ترقيمًا.
+
+السؤال:
+{question}
+"""
+    response = gemini_client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt,
+    )
+    lines = [
+        line.strip(" -•\t")
+        for line in response.text.splitlines()
+        if line.strip()
+    ]
+    return lines[:3]
+
+
+def retrieve(question, language, top_k=5):
+    if language == "ar":
+        variants = generate_arabic_variants(question)
+        search_queries = [question] + variants
+        rankings = [
+            hybrid_ranking(search_query, language)
+            for search_query in search_queries
+        ]
+        best_indexes = combine_rankings(rankings)[:top_k]
+    else:
+        search_queries = [question]
+        best_indexes = hybrid_ranking(question, language)[:top_k]
+
+    evidence = [chunks[index] for index in best_indexes]
+    return evidence, search_queries
 
 
 @app.get("/health")
@@ -115,7 +162,7 @@ def ask(request: AskRequest):
     language = "ar" if re.search(r"[\u0600-\u06ff]", question) else "en"
 
     retrieval_start = time.time()
-    evidence = retrieve(question, language)
+    evidence, search_queries = retrieve(question, language)
     retrieval_seconds = time.time() - retrieval_start
 
     if language == "ar":
@@ -169,6 +216,7 @@ Evidence:
     return {
         "answer": response.text,
         "language": language,
+        "search_queries": search_queries,
         "sources": [
             {
                 "article_number": chunk["article_number"],

@@ -1,0 +1,457 @@
+{
+  "recall_at_1": 0.64,
+  "recall_at_5": 0.88,
+  "mrr": 0.738,
+  "results": [
+    {
+      "id": "ar-01",
+      "language": "ar",
+      "type": "formal",
+      "question": "متى يكون استعمال الحق غير مشروع؟",
+      "expected_article": 5,
+      "retrieved_articles": [
+        5,
+        4,
+        988,
+        1011,
+        50
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-02",
+      "language": "ar",
+      "type": "formal",
+      "question": "ما هو الموطن؟",
+      "expected_article": 40,
+      "retrieved_articles": [
+        40,
+        43,
+        19,
+        41,
+        42
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-03",
+      "language": "ar",
+      "type": "formal",
+      "question": "متى يتم العقد؟",
+      "expected_article": 89,
+      "retrieved_articles": [
+        89,
+        94,
+        481,
+        102,
+        563
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-04",
+      "language": "ar",
+      "type": "formal",
+      "question": "ما المقصود بعقود الإذعان؟",
+      "expected_article": 100,
+      "retrieved_articles": [
+        100,
+        149,
+        151,
+        694,
+        563
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-05",
+      "language": "ar",
+      "type": "formal",
+      "question": "ما تعريف عقد البيع؟",
+      "expected_article": 418,
+      "retrieved_articles": [
+        418,
+        422,
+        481,
+        462,
+        466
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-06",
+      "language": "ar",
+      "type": "formal",
+      "question": "ما تعريف عقد الإيجار؟",
+      "expected_article": 558,
+      "retrieved_articles": [
+        558,
+        593,
+        612,
+        563,
+        1013
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-07",
+      "language": "ar",
+      "type": "formal",
+      "question": "ما تعريف عقد المقاولة؟",
+      "expected_article": 646,
+      "retrieved_articles": [
+        646,
+        664,
+        666,
+        662,
+        667
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-08",
+      "language": "ar",
+      "type": "formal",
+      "question": "متى تقع المقاصة؟",
+      "expected_article": 365,
+      "retrieved_articles": [
+        364,
+        365,
+        366,
+        367,
+        974
+      ],
+      "expected_rank": 2
+    },
+    {
+      "id": "ar-09",
+      "language": "ar",
+      "type": "formal",
+      "question": "هل يجوز النزول عن التقادم قبل ثبوت الحق فيه؟",
+      "expected_article": 388,
+      "retrieved_articles": [
+        388,
+        997,
+        386,
+        387,
+        379
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "ar-10",
+      "language": "ar",
+      "type": "formal",
+      "question": "ما هو الامتياز؟",
+      "expected_article": 1130,
+      "retrieved_articles": [
+        1135,
+        1132,
+        1137,
+        1130,
+        1134
+      ],
+      "expected_rank": 4
+    },
+    {
+      "id": "eg-01",
+      "language": "ar",
+      "type": "dialect",
+      "question": "لو استخدمت حقي بس عشان أضر حد تاني، ده يبقى إيه؟",
+      "expected_article": 5,
+      "retrieved_articles": [
+        964,
+        996,
+        451,
+        1011,
+        469
+      ],
+      "expected_rank": null
+    },
+    {
+      "id": "eg-02",
+      "language": "ar",
+      "type": "dialect",
+      "question": "المكان اللي الشخص عايش فيه عادة اسمه إيه في القانون؟",
+      "expected_article": 40,
+      "retrieved_articles": [
+        53,
+        40,
+        42,
+        18,
+        41
+      ],
+      "expected_rank": 2
+    },
+    {
+      "id": "eg-03",
+      "language": "ar",
+      "type": "dialect",
+      "question": "إمتى الاتفاق بين طرفين يبقى عقد كامل؟",
+      "expected_article": 89,
+      "retrieved_articles": [
+        101,
+        694,
+        549,
+        834,
+        95
+      ],
+      "expected_rank": null
+    },
+    {
+      "id": "eg-04",
+      "language": "ar",
+      "type": "dialect",
+      "question": "لو العقد شروطه جاهزة ومفيش نقاش فيها، ده اسمه إيه؟",
+      "expected_article": 100,
+      "retrieved_articles": [
+        132,
+        102,
+        101,
+        121,
+        124
+      ],
+      "expected_rank": null
+    },
+    {
+      "id": "eg-05",
+      "language": "ar",
+      "type": "dialect",
+      "question": "هل ينفع أتنازل عن حريتي الشخصية؟",
+      "expected_article": 49,
+      "retrieved_articles": [
+        49,
+        311,
+        551,
+        469,
+        139
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "eg-06",
+      "language": "ar",
+      "type": "dialect",
+      "question": "لو حد غلط وسبب ضرر لغيره، القانون بيقول إيه؟",
+      "expected_article": 163,
+      "retrieved_articles": [
+        166,
+        5,
+        556,
+        4,
+        163
+      ],
+      "expected_rank": 5
+    },
+    {
+      "id": "eg-07",
+      "language": "ar",
+      "type": "dialect",
+      "question": "أنا ببيع حاجة لحد مقابل فلوس، ده تعريفه إيه؟",
+      "expected_article": 418,
+      "retrieved_articles": [
+        418,
+        460,
+        1099,
+        465,
+        84
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "eg-08",
+      "language": "ar",
+      "type": "dialect",
+      "question": "لو أجرت شقة لمدة معينة مقابل مبلغ معلوم، ده عقد إيه؟",
+      "expected_article": 558,
+      "retrieved_articles": [
+        558,
+        563,
+        1013,
+        946,
+        679
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "eg-09",
+      "language": "ar",
+      "type": "dialect",
+      "question": "ينفع أجبر جاري يبني سور حوالين ملكه؟",
+      "expected_article": 818,
+      "retrieved_articles": [
+        818,
+        42,
+        612,
+        870,
+        563
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "eg-10",
+      "language": "ar",
+      "type": "dialect",
+      "question": "لو الحاجة المرهونة رجعت لصاحبها، الرهن بيحصل له إيه؟",
+      "expected_article": 1100,
+      "retrieved_articles": [
+        1100,
+        1047,
+        1103,
+        1049,
+        1128
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "en-01",
+      "language": "en",
+      "type": "english",
+      "question": "What is a person's domicile?",
+      "expected_article": 40,
+      "retrieved_articles": [
+        40,
+        41,
+        42,
+        43,
+        53
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "type": "english",
+      "question": "What is an adhesion contract?",
+      "expected_article": 100,
+      "retrieved_articles": [
+        149,
+        100,
+        151,
+        680,
+        1013
+      ],
+      "expected_rank": 2
+    },
+    {
+      "id": "en-03",
+      "language": "en",
+      "type": "english",
+      "question": "What is a contract of sale?",
+      "expected_article": 418,
+      "retrieved_articles": [
+        418,
+        99,
+        419,
+        430,
+        467
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "en-04",
+      "language": "en",
+      "type": "english",
+      "question": "What is a lease contract?",
+      "expected_article": 558,
+      "retrieved_articles": [
+        558,
+        1014,
+        597,
+        1115,
+        604
+      ],
+      "expected_rank": 1
+    },
+    {
+      "id": "en-05",
+      "language": "en",
+      "type": "english",
+      "question": "What is a privilege under the Civil Code?",
+      "expected_article": 1130,
+      "retrieved_articles": [
+        1145,
+        1130,
+        1146,
+        1131,
+        1137
+      ],
+      "expected_rank": 2
+    },
+    {
+      "id": "out-01",
+      "language": "ar",
+      "type": "out_of_scope",
+      "question": "ما عقوبة السرقة؟",
+      "expected_article": null,
+      "retrieved_articles": [
+        728,
+        991,
+        1011,
+        889,
+        207
+      ],
+      "expected_rank": null
+    },
+    {
+      "id": "out-02",
+      "language": "ar",
+      "type": "out_of_scope",
+      "question": "ما هي غرامة تجاوز السرعة؟",
+      "expected_article": null,
+      "retrieved_articles": [
+        820,
+        213,
+        571,
+        606,
+        563
+      ],
+      "expected_rank": null
+    },
+    {
+      "id": "out-03",
+      "language": "ar",
+      "type": "out_of_scope",
+      "question": "كم نسبة ضريبة الدخل؟",
+      "expected_article": null,
+      "retrieved_articles": [
+        548,
+        546,
+        377,
+        545,
+        683
+      ],
+      "expected_rank": null
+    },
+    {
+      "id": "out-04",
+      "language": "ar",
+      "type": "out_of_scope",
+      "question": "ما عقوبة القيادة بدون رخصة؟",
+      "expected_article": null,
+      "retrieved_articles": [
+        1016,
+        454,
+        377,
+        949,
+        304
+      ],
+      "expected_rank": null
+    },
+    {
+      "id": "out-05",
+      "language": "en",
+      "type": "out_of_scope",
+      "question": "What is the penalty for murder?",
+      "expected_article": null,
+      "retrieved_articles": [
+        909,
+        222,
+        29,
+        172,
+        260
+      ],
+      "expected_rank": null
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{"id":"ar-01","language":"ar","type":"formal","question":"متى يكون استعمال الحق غير مشروع؟","expected_article":5}
+{"id":"ar-02","language":"ar","type":"formal","question":"ما هو الموطن؟","expected_article":40}
+{"id":"ar-03","language":"ar","type":"formal","question":"متى يتم العقد؟","expected_article":89}
+{"id":"ar-04","language":"ar","type":"formal","question":"ما المقصود بعقود الإذعان؟","expected_article":100}
+{"id":"ar-05","language":"ar","type":"formal","question":"ما تعريف عقد البيع؟","expected_article":418}
+{"id":"ar-06","language":"ar","type":"formal","question":"ما تعريف عقد الإيجار؟","expected_article":558}
+{"id":"ar-07","language":"ar","type":"formal","question":"ما تعريف عقد المقاولة؟","expected_article":646}
+{"id":"ar-08","language":"ar","type":"formal","question":"متى تقع المقاصة؟","expected_article":365}
+{"id":"ar-09","language":"ar","type":"formal","question":"هل يجوز النزول عن التقادم قبل ثبوت الحق فيه؟","expected_article":388}
+{"id":"ar-10","language":"ar","type":"formal","question":"ما هو الامتياز؟","expected_article":1130}
+{"id":"eg-01","language":"ar","type":"dialect","question":"لو استخدمت حقي بس عشان أضر حد تاني، ده يبقى إيه؟","expected_article":5}
+{"id":"eg-02","language":"ar","type":"dialect","question":"المكان اللي الشخص عايش فيه عادة اسمه إيه في القانون؟","expected_article":40}
+{"id":"eg-03","language":"ar","type":"dialect","question":"إمتى الاتفاق بين طرفين يبقى عقد كامل؟","expected_article":89}
+{"id":"eg-04","language":"ar","type":"dialect","question":"لو العقد شروطه جاهزة ومفيش نقاش فيها، ده اسمه إيه؟","expected_article":100}
+{"id":"eg-05","language":"ar","type":"dialect","question":"هل ينفع أتنازل عن حريتي الشخصية؟","expected_article":49}
+{"id":"eg-06","language":"ar","type":"dialect","question":"لو حد غلط وسبب ضرر لغيره، القانون بيقول إيه؟","expected_article":163}
+{"id":"eg-07","language":"ar","type":"dialect","question":"أنا ببيع حاجة لحد مقابل فلوس، ده تعريفه إيه؟","expected_article":418}
+{"id":"eg-08","language":"ar","type":"dialect","question":"لو أجرت شقة لمدة معينة مقابل مبلغ معلوم، ده عقد إيه؟","expected_article":558}
+{"id":"eg-09","language":"ar","type":"dialect","question":"ينفع أجبر جاري يبني سور حوالين ملكه؟","expected_article":818}
+{"id":"eg-10","language":"ar","type":"dialect","question":"لو الحاجة المرهونة رجعت لصاحبها، الرهن بيحصل له إيه؟","expected_article":1100}
+{"id":"en-01","language":"en","type":"english","question":"What is a person's domicile?","expected_article":40}
+{"id":"en-02","language":"en","type":"english","question":"What is an adhesion contract?","expected_article":100}
+{"id":"en-03","language":"en","type":"english","question":"What is a contract of sale?","expected_article":418}
+{"id":"en-04","language":"en","type":"english","question":"What is a lease contract?","expected_article":558}
+{"id":"en-05","language":"en","type":"english","question":"What is a privilege under the Civil Code?","expected_article":1130}
+{"id":"out-01","language":"ar","type":"out_of_scope","question":"ما عقوبة السرقة؟","expected_article":null}
+{"id":"out-02","language":"ar","type":"out_of_scope","question":"ما هي غرامة تجاوز السرعة؟","expected_article":null}
+{"id":"out-03","language":"ar","type":"out_of_scope","question":"كم نسبة ضريبة الدخل؟","expected_article":null}
+{"id":"out-04","language":"ar","type":"out_of_scope","question":"ما عقوبة القيادة بدون رخصة؟","expected_article":null}
+{"id":"out-05","language":"en","type":"out_of_scope","question":"What is the penalty for murder?","expected_article":null}
