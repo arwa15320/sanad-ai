@@ -1,0 +1,476 @@
+{
+  "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidate_count": 20,
+  "dialect_questions": 19,
+  "before_reranker_top_20": {
+    "count": 19,
+    "recall_at_1": 0.632,
+    "recall_at_5": 0.842,
+    "mrr": 0.72
+  },
+  "after_reranker": {
+    "count": 19,
+    "recall_at_1": 0.684,
+    "recall_at_5": 0.842,
+    "mrr": 0.761
+  },
+  "average_rerank_seconds": 2.121,
+  "details": [
+    {
+      "id": "eg-01",
+      "question": "لو استخدمت حقي بس عشان أضر حد تاني، ده يبقى إيه؟",
+      "expected_articles": [
+        5
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        5,
+        4,
+        175,
+        695,
+        964
+      ],
+      "after_rank": 8,
+      "after_top_5": [
+        807,
+        1011,
+        1106,
+        451,
+        1028
+      ],
+      "rerank_seconds": 1.656
+    },
+    {
+      "id": "eg-02",
+      "question": "المكان اللي الشخص عايش فيه عادة اسمه إيه في القانون؟",
+      "expected_articles": [
+        40
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        40,
+        53,
+        1133,
+        41,
+        18
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        40,
+        795,
+        42,
+        41,
+        749
+      ],
+      "rerank_seconds": 1.76
+    },
+    {
+      "id": "eg-03",
+      "question": "إمتى الاتفاق بين طرفين يبقى عقد كامل؟",
+      "expected_articles": [
+        89
+      ],
+      "before_rank_in_top_20": 18,
+      "before_top_5": [
+        694,
+        245,
+        563,
+        101,
+        1026
+      ],
+      "after_rank": 6,
+      "after_top_5": [
+        95,
+        101,
+        158,
+        694,
+        245
+      ],
+      "rerank_seconds": 2.247
+    },
+    {
+      "id": "eg-04",
+      "question": "لو العقد شروطه جاهزة ومفيش نقاش فيها، ده اسمه إيه؟",
+      "expected_articles": [
+        100
+      ],
+      "before_rank_in_top_20": null,
+      "before_top_5": [
+        101,
+        158,
+        149,
+        695,
+        686
+      ],
+      "after_rank": null,
+      "after_top_5": [
+        158,
+        149,
+        132,
+        102,
+        549
+      ],
+      "rerank_seconds": 1.714
+    },
+    {
+      "id": "eg-05",
+      "question": "هل ينفع أتنازل عن حريتي الشخصية؟",
+      "expected_articles": [
+        49
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        49,
+        139,
+        311,
+        86,
+        551
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        49,
+        311,
+        551,
+        388,
+        304
+      ],
+      "rerank_seconds": 1.035
+    },
+    {
+      "id": "eg-06",
+      "question": "لو حد غلط وسبب ضرر لغيره، القانون بيقول إيه؟",
+      "expected_articles": [
+        163
+      ],
+      "before_rank_in_top_20": 4,
+      "before_top_5": [
+        166,
+        168,
+        4,
+        163,
+        165
+      ],
+      "after_rank": 2,
+      "after_top_5": [
+        168,
+        163,
+        556,
+        165,
+        768
+      ],
+      "rerank_seconds": 1.859
+    },
+    {
+      "id": "eg-07",
+      "question": "أنا ببيع حاجة لحد مقابل فلوس، ده تعريفه إيه؟",
+      "expected_articles": [
+        418
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        418,
+        1099,
+        833,
+        536,
+        428
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        418,
+        428,
+        482,
+        460,
+        465
+      ],
+      "rerank_seconds": 1.776
+    },
+    {
+      "id": "eg-08",
+      "question": "لو أجرت شقة لمدة معينة مقابل مبلغ معلوم، ده عقد إيه؟",
+      "expected_articles": [
+        558
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        558,
+        563,
+        1015,
+        569,
+        635
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        558,
+        563,
+        1143,
+        1013,
+        679
+      ],
+      "rerank_seconds": 4.367
+    },
+    {
+      "id": "eg-09",
+      "question": "ينفع أجبر جاري يبني سور حوالين ملكه؟",
+      "expected_articles": [
+        818
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        818,
+        819,
+        928,
+        511,
+        807
+      ],
+      "after_rank": 3,
+      "after_top_5": [
+        614,
+        928,
+        818,
+        807,
+        42
+      ],
+      "rerank_seconds": 2.166
+    },
+    {
+      "id": "eg-10",
+      "question": "لو الحاجة المرهونة رجعت لصاحبها، الرهن بيحصل له إيه؟",
+      "expected_articles": [
+        1100
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        1100,
+        1102,
+        960,
+        1106,
+        1110
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        1100,
+        1084,
+        1049,
+        1033,
+        1044
+      ],
+      "rerank_seconds": 1.519
+    },
+    {
+      "id": "dev-eg-11",
+      "question": "لو حد خبى عني معلومة مهمة عمدا عشان أوافق على العقد، ولو كنت عرفتها ماكنتش وافقت، ده يعتبر إيه؟",
+      "expected_articles": [
+        125
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        125,
+        120,
+        126,
+        101,
+        98
+      ],
+      "after_rank": 3,
+      "after_top_5": [
+        226,
+        726,
+        125,
+        121,
+        128
+      ],
+      "rerank_seconds": 2.04
+    },
+    {
+      "id": "dev-eg-12",
+      "question": "لو الضرر طلع أكبر من التعويض المتفق عليه في العقد، ينفع أطالب بأكتر؟",
+      "expected_articles": [
+        225
+      ],
+      "before_rank_in_top_20": 2,
+      "before_top_5": [
+        231,
+        225,
+        221,
+        216,
+        695
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        225,
+        168,
+        231,
+        224,
+        216
+      ],
+      "rerank_seconds": 2.155
+    },
+    {
+      "id": "dev-eg-13",
+      "question": "إيجارات المباني والأجور والمعاشات بتتقادم بعد قد إيه؟",
+      "expected_articles": [
+        375
+      ],
+      "before_rank_in_top_20": 3,
+      "before_top_5": [
+        563,
+        377,
+        375,
+        698,
+        601
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        375,
+        563,
+        560,
+        698,
+        1045
+      ],
+      "rerank_seconds": 2.779
+    },
+    {
+      "id": "dev-eg-14",
+      "question": "لو شريك في شركة عليه ديون شخصية، دائنيه يقدروا ياخدوا فلوسهم من رأس ماله وهو لسه شريك؟",
+      "expected_articles": [
+        525
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        525,
+        536,
+        523,
+        522,
+        513
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        525,
+        524,
+        513,
+        523,
+        239
+      ],
+      "rerank_seconds": 2.001
+    },
+    {
+      "id": "dev-eg-15",
+      "question": "ينفع أأجر أرض مزارعة من الباطن من غير موافقة المؤجر؟",
+      "expected_articles": [
+        625
+      ],
+      "before_rank_in_top_20": 2,
+      "before_top_5": [
+        619,
+        625,
+        613,
+        610,
+        1143
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        625,
+        613,
+        619,
+        615,
+        1143
+      ],
+      "rerank_seconds": 4.272
+    },
+    {
+      "id": "dev-eg-16",
+      "question": "لو سيبت حاجة عند حد يحفظها، مين يدفع مصاريف حفظها ويعوضه لو خسر بسببها؟",
+      "expected_articles": [
+        725
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        725,
+        536,
+        444,
+        720,
+        991
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        725,
+        1140,
+        729,
+        727,
+        831
+      ],
+      "rerank_seconds": 1.893
+    },
+    {
+      "id": "dev-eg-17",
+      "question": "لو أنا وحد تاني مالكين حاجة مع بعض وحصصنا مش متقسمة، القانون بيحسب الحصص إزاي؟",
+      "expected_articles": [
+        825
+      ],
+      "before_rank_in_top_20": 20,
+      "before_top_5": [
+        536,
+        839,
+        695,
+        508,
+        846
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        825,
+        931,
+        508,
+        835,
+        836
+      ],
+      "rerank_seconds": 2.248
+    },
+    {
+      "id": "dev-eg-18",
+      "question": "لو فقدت حيازة حاجة وبعدين رجعتها خلال سنة، التقادم المكسب بينقطع؟",
+      "expected_articles": [
+        975
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        975,
+        969,
+        385,
+        959,
+        958
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        975,
+        959,
+        958,
+        961,
+        452
+      ],
+      "rerank_seconds": 1.604
+    },
+    {
+      "id": "dev-eg-19",
+      "question": "لو الدين نفسه ماينفعش يتحول لحد تاني ولا يتحجز عليه، ينفع يترهن؟",
+      "expected_articles": [
+        1125
+      ],
+      "before_rank_in_top_20": 1,
+      "before_top_5": [
+        1125,
+        1082,
+        304,
+        1123,
+        1110
+      ],
+      "after_rank": 1,
+      "after_top_5": [
+        1125,
+        1100,
+        1082,
+        1110,
+        1126
+      ],
+      "rerank_seconds": 1.199
+    }
+  ]
+}

@@ -1,0 +1,1052 @@
+{
+  "method": "single-query hybrid BM25 + E5, RRF k=5, embedding weight=2",
+  "total_questions": 52,
+  "in_scope_questions": 47,
+  "out_of_scope_questions": 5,
+  "overall": {
+    "count": 47,
+    "recall_at_1": 0.681,
+    "recall_at_5": 0.894,
+    "mrr": 0.776
+  },
+  "by_type": {
+    "dialect": {
+      "count": 19,
+      "recall_at_1": 0.474,
+      "recall_at_5": 0.737,
+      "mrr": 0.598
+    },
+    "english": {
+      "count": 10,
+      "recall_at_1": 0.8,
+      "recall_at_5": 1.0,
+      "mrr": 0.9
+    },
+    "formal_ar": {
+      "count": 18,
+      "recall_at_1": 0.833,
+      "recall_at_5": 1.0,
+      "mrr": 0.894
+    }
+  },
+  "misses_top_5": [
+    {
+      "id": "eg-01",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو استخدمت حقي بس عشان أضر حد تاني، ده يبقى إيه؟",
+      "expected_articles": [
+        5
+      ],
+      "rank": 6,
+      "top_5": [
+        964,
+        996,
+        451,
+        1011,
+        469
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-03",
+      "type": "dialect",
+      "language": "ar",
+      "question": "إمتى الاتفاق بين طرفين يبقى عقد كامل؟",
+      "expected_articles": [
+        89
+      ],
+      "rank": 8,
+      "top_5": [
+        101,
+        694,
+        549,
+        834,
+        95
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-04",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو العقد شروطه جاهزة ومفيش نقاش فيها، ده اسمه إيه؟",
+      "expected_articles": [
+        100
+      ],
+      "rank": null,
+      "top_5": [
+        132,
+        102,
+        101,
+        121,
+        124
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-11",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو حد خبى عني معلومة مهمة عمدا عشان أوافق على العقد، ولو كنت عرفتها ماكنتش وافقت، ده يعتبر إيه؟",
+      "expected_articles": [
+        125
+      ],
+      "rank": 7,
+      "top_5": [
+        160,
+        148,
+        132,
+        679,
+        726
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-17",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو أنا وحد تاني مالكين حاجة مع بعض وحصصنا مش متقسمة، القانون بيحسب الحصص إزاي؟",
+      "expected_articles": [
+        825
+      ],
+      "rank": 28,
+      "top_5": [
+        695,
+        536,
+        837,
+        802,
+        1131
+      ],
+      "answerable": true
+    }
+  ],
+  "results": [
+    {
+      "id": "ar-01",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "متى يكون استعمال الحق غير مشروع؟",
+      "expected_articles": [
+        5
+      ],
+      "rank": 1,
+      "top_5": [
+        5,
+        4,
+        988,
+        1011,
+        50
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-02",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما هو الموطن؟",
+      "expected_articles": [
+        40
+      ],
+      "rank": 1,
+      "top_5": [
+        40,
+        43,
+        19,
+        41,
+        42
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-03",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "متى يتم العقد؟",
+      "expected_articles": [
+        89
+      ],
+      "rank": 1,
+      "top_5": [
+        89,
+        94,
+        481,
+        102,
+        563
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-04",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما المقصود بعقود الإذعان؟",
+      "expected_articles": [
+        100
+      ],
+      "rank": 1,
+      "top_5": [
+        100,
+        149,
+        151,
+        694,
+        563
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-05",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما تعريف عقد البيع؟",
+      "expected_articles": [
+        418
+      ],
+      "rank": 1,
+      "top_5": [
+        418,
+        422,
+        481,
+        462,
+        466
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-06",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما تعريف عقد الإيجار؟",
+      "expected_articles": [
+        558
+      ],
+      "rank": 1,
+      "top_5": [
+        558,
+        593,
+        612,
+        563,
+        1013
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-07",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما تعريف عقد المقاولة؟",
+      "expected_articles": [
+        646
+      ],
+      "rank": 1,
+      "top_5": [
+        646,
+        664,
+        666,
+        662,
+        667
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-08",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "متى تقع المقاصة؟",
+      "expected_articles": [
+        365
+      ],
+      "rank": 2,
+      "top_5": [
+        364,
+        365,
+        366,
+        367,
+        974
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-09",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "هل يجوز النزول عن التقادم قبل ثبوت الحق فيه؟",
+      "expected_articles": [
+        388
+      ],
+      "rank": 1,
+      "top_5": [
+        388,
+        997,
+        386,
+        387,
+        379
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ar-10",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما هو الامتياز؟",
+      "expected_articles": [
+        1130
+      ],
+      "rank": 4,
+      "top_5": [
+        1135,
+        1132,
+        1137,
+        1130,
+        1134
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-01",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو استخدمت حقي بس عشان أضر حد تاني، ده يبقى إيه؟",
+      "expected_articles": [
+        5
+      ],
+      "rank": 6,
+      "top_5": [
+        964,
+        996,
+        451,
+        1011,
+        469
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-02",
+      "type": "dialect",
+      "language": "ar",
+      "question": "المكان اللي الشخص عايش فيه عادة اسمه إيه في القانون؟",
+      "expected_articles": [
+        40
+      ],
+      "rank": 2,
+      "top_5": [
+        53,
+        40,
+        42,
+        18,
+        41
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-03",
+      "type": "dialect",
+      "language": "ar",
+      "question": "إمتى الاتفاق بين طرفين يبقى عقد كامل؟",
+      "expected_articles": [
+        89
+      ],
+      "rank": 8,
+      "top_5": [
+        101,
+        694,
+        549,
+        834,
+        95
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-04",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو العقد شروطه جاهزة ومفيش نقاش فيها، ده اسمه إيه؟",
+      "expected_articles": [
+        100
+      ],
+      "rank": null,
+      "top_5": [
+        132,
+        102,
+        101,
+        121,
+        124
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-05",
+      "type": "dialect",
+      "language": "ar",
+      "question": "هل ينفع أتنازل عن حريتي الشخصية؟",
+      "expected_articles": [
+        49
+      ],
+      "rank": 1,
+      "top_5": [
+        49,
+        311,
+        551,
+        469,
+        139
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-06",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو حد غلط وسبب ضرر لغيره، القانون بيقول إيه؟",
+      "expected_articles": [
+        163
+      ],
+      "rank": 5,
+      "top_5": [
+        166,
+        5,
+        556,
+        4,
+        163
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-07",
+      "type": "dialect",
+      "language": "ar",
+      "question": "أنا ببيع حاجة لحد مقابل فلوس، ده تعريفه إيه؟",
+      "expected_articles": [
+        418
+      ],
+      "rank": 1,
+      "top_5": [
+        418,
+        460,
+        1099,
+        465,
+        84
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-08",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو أجرت شقة لمدة معينة مقابل مبلغ معلوم، ده عقد إيه؟",
+      "expected_articles": [
+        558
+      ],
+      "rank": 1,
+      "top_5": [
+        558,
+        563,
+        1013,
+        946,
+        679
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-09",
+      "type": "dialect",
+      "language": "ar",
+      "question": "ينفع أجبر جاري يبني سور حوالين ملكه؟",
+      "expected_articles": [
+        818
+      ],
+      "rank": 1,
+      "top_5": [
+        818,
+        42,
+        612,
+        870,
+        563
+      ],
+      "answerable": true
+    },
+    {
+      "id": "eg-10",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو الحاجة المرهونة رجعت لصاحبها، الرهن بيحصل له إيه؟",
+      "expected_articles": [
+        1100
+      ],
+      "rank": 1,
+      "top_5": [
+        1100,
+        1047,
+        1103,
+        1049,
+        1128
+      ],
+      "answerable": true
+    },
+    {
+      "id": "en-01",
+      "type": "english",
+      "language": "en",
+      "question": "What is a person's domicile?",
+      "expected_articles": [
+        40
+      ],
+      "rank": 1,
+      "top_5": [
+        40,
+        41,
+        42,
+        43,
+        53
+      ],
+      "answerable": true
+    },
+    {
+      "id": "en-02",
+      "type": "english",
+      "language": "en",
+      "question": "What is an adhesion contract?",
+      "expected_articles": [
+        100
+      ],
+      "rank": 2,
+      "top_5": [
+        149,
+        100,
+        151,
+        680,
+        1013
+      ],
+      "answerable": true
+    },
+    {
+      "id": "en-03",
+      "type": "english",
+      "language": "en",
+      "question": "What is a contract of sale?",
+      "expected_articles": [
+        418
+      ],
+      "rank": 1,
+      "top_5": [
+        418,
+        99,
+        419,
+        430,
+        467
+      ],
+      "answerable": true
+    },
+    {
+      "id": "en-04",
+      "type": "english",
+      "language": "en",
+      "question": "What is a lease contract?",
+      "expected_articles": [
+        558
+      ],
+      "rank": 1,
+      "top_5": [
+        558,
+        1014,
+        597,
+        1115,
+        604
+      ],
+      "answerable": true
+    },
+    {
+      "id": "en-05",
+      "type": "english",
+      "language": "en",
+      "question": "What is a privilege under the Civil Code?",
+      "expected_articles": [
+        1130
+      ],
+      "rank": 2,
+      "top_5": [
+        1145,
+        1130,
+        1146,
+        1131,
+        1137
+      ],
+      "answerable": true
+    },
+    {
+      "id": "out-01",
+      "type": "out_of_scope",
+      "language": "ar",
+      "question": "ما عقوبة السرقة؟",
+      "expected_articles": [],
+      "rank": null,
+      "top_5": [
+        728,
+        991,
+        1011,
+        889,
+        207
+      ],
+      "answerable": false
+    },
+    {
+      "id": "out-02",
+      "type": "out_of_scope",
+      "language": "ar",
+      "question": "ما هي غرامة تجاوز السرعة؟",
+      "expected_articles": [],
+      "rank": null,
+      "top_5": [
+        820,
+        213,
+        571,
+        606,
+        563
+      ],
+      "answerable": false
+    },
+    {
+      "id": "out-03",
+      "type": "out_of_scope",
+      "language": "ar",
+      "question": "كم نسبة ضريبة الدخل؟",
+      "expected_articles": [],
+      "rank": null,
+      "top_5": [
+        548,
+        546,
+        377,
+        545,
+        683
+      ],
+      "answerable": false
+    },
+    {
+      "id": "out-04",
+      "type": "out_of_scope",
+      "language": "ar",
+      "question": "ما عقوبة القيادة بدون رخصة؟",
+      "expected_articles": [],
+      "rank": null,
+      "top_5": [
+        1016,
+        454,
+        377,
+        949,
+        304
+      ],
+      "answerable": false
+    },
+    {
+      "id": "out-05",
+      "type": "out_of_scope",
+      "language": "en",
+      "question": "What is the penalty for murder?",
+      "expected_articles": [],
+      "rank": null,
+      "top_5": [
+        909,
+        222,
+        29,
+        172,
+        260
+      ],
+      "answerable": false
+    },
+    {
+      "id": "dev-ar-11",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما القانون الواجب التطبيق إذا كان الشخص مجهول الجنسية أو يحمل جنسيات متعددة؟",
+      "expected_articles": [
+        25
+      ],
+      "rank": 1,
+      "top_5": [
+        25,
+        26,
+        27,
+        33,
+        950
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-11",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو حد خبى عني معلومة مهمة عمدا عشان أوافق على العقد، ولو كنت عرفتها ماكنتش وافقت، ده يعتبر إيه؟",
+      "expected_articles": [
+        125
+      ],
+      "rank": 7,
+      "top_5": [
+        160,
+        148,
+        132,
+        679,
+        726
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-ar-12",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "هل للمسؤول عن عمل الغير حق الرجوع على هذا الغير؟",
+      "expected_articles": [
+        175
+      ],
+      "rank": 1,
+      "top_5": [
+        175,
+        167,
+        324,
+        1100,
+        4
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-12",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو الضرر طلع أكبر من التعويض المتفق عليه في العقد، ينفع أطالب بأكتر؟",
+      "expected_articles": [
+        225
+      ],
+      "rank": 5,
+      "top_5": [
+        231,
+        810,
+        577,
+        695,
+        225
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-en-06",
+      "type": "english",
+      "language": "en",
+      "question": "What is an alternative obligation, and who normally has the option to choose performance?",
+      "expected_articles": [
+        275
+      ],
+      "rank": 1,
+      "top_5": [
+        275,
+        153,
+        277,
+        271,
+        276
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-ar-13",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ما شروط صحة الوفاء بالالتزام؟",
+      "expected_articles": [
+        325
+      ],
+      "rank": 1,
+      "top_5": [
+        325,
+        323,
+        272,
+        351,
+        339
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-13",
+      "type": "dialect",
+      "language": "ar",
+      "question": "إيجارات المباني والأجور والمعاشات بتتقادم بعد قد إيه؟",
+      "expected_articles": [
+        375
+      ],
+      "rank": 1,
+      "top_5": [
+        375,
+        563,
+        377,
+        609,
+        1148
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-en-07",
+      "type": "english",
+      "language": "en",
+      "question": "What can a legally incapable seller claim if their immovable was sold for less than four fifths of its normal price?",
+      "expected_articles": [
+        425
+      ],
+      "rank": 1,
+      "top_5": [
+        425,
+        1147,
+        426,
+        466,
+        968
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-ar-14",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "ماذا يرد بائع التركة للمشتري إذا كان قد استوفى بعض ديونها قبل البيع؟",
+      "expected_articles": [
+        475
+      ],
+      "rank": 1,
+      "top_5": [
+        475,
+        474,
+        438,
+        476,
+        893
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-14",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو شريك في شركة عليه ديون شخصية، دائنيه يقدروا ياخدوا فلوسهم من رأس ماله وهو لسه شريك؟",
+      "expected_articles": [
+        525
+      ],
+      "rank": 1,
+      "top_5": [
+        525,
+        524,
+        239,
+        513,
+        523
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-ar-15",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "متى يجوز للمستأجر طلب فسخ عقد الإيجار أو إنقاص الأجرة بسبب تعرض مادي من أجنبي؟",
+      "expected_articles": [
+        575
+      ],
+      "rank": 3,
+      "top_5": [
+        572,
+        569,
+        575,
+        570,
+        603
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-15",
+      "type": "dialect",
+      "language": "ar",
+      "question": "ينفع أأجر أرض مزارعة من الباطن من غير موافقة المؤجر؟",
+      "expected_articles": [
+        625
+      ],
+      "rank": 2,
+      "top_5": [
+        619,
+        625,
+        593,
+        597,
+        596
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-en-08",
+      "type": "english",
+      "language": "en",
+      "question": "When do the Civil Code provisions on service contracts apply alongside special labour laws?",
+      "expected_articles": [
+        675
+      ],
+      "rank": 1,
+      "top_5": [
+        675,
+        748,
+        694,
+        697,
+        676
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-16",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو سيبت حاجة عند حد يحفظها، مين يدفع مصاريف حفظها ويعوضه لو خسر بسببها؟",
+      "expected_articles": [
+        725
+      ],
+      "rank": 1,
+      "top_5": [
+        725,
+        991,
+        444,
+        438,
+        451
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-ar-16",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "هل تجوز كفالة المدين دون علمه أو رغم معارضته؟",
+      "expected_articles": [
+        775
+      ],
+      "rank": 1,
+      "top_5": [
+        775,
+        780,
+        797,
+        778,
+        323
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-17",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو أنا وحد تاني مالكين حاجة مع بعض وحصصنا مش متقسمة، القانون بيحسب الحصص إزاي؟",
+      "expected_articles": [
+        825
+      ],
+      "rank": 28,
+      "top_5": [
+        695,
+        536,
+        837,
+        802,
+        1131
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-en-09",
+      "type": "english",
+      "language": "en",
+      "question": "What law governs identifying heirs and their shares in an estate?",
+      "expected_articles": [
+        875
+      ],
+      "rank": 1,
+      "top_5": [
+        875,
+        905,
+        899,
+        902,
+        903
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-ar-17",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "هل يجوز لصاحب الأرض طلب إزالة منشآت أقامها شخص بحسن نية معتقدا أن له الحق في إقامتها؟",
+      "expected_articles": [
+        925
+      ],
+      "rank": 1,
+      "top_5": [
+        925,
+        924,
+        928,
+        922,
+        926
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-18",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو فقدت حيازة حاجة وبعدين رجعتها خلال سنة، التقادم المكسب بينقطع؟",
+      "expected_articles": [
+        975
+      ],
+      "rank": 1,
+      "top_5": [
+        975,
+        974,
+        385,
+        969,
+        386
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-en-10",
+      "type": "english",
+      "language": "en",
+      "question": "What happens to a servitude if the servitude tenement is divided?",
+      "expected_articles": [
+        1025
+      ],
+      "rank": 1,
+      "top_5": [
+        1025,
+        1024,
+        1026,
+        1029,
+        1028
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-ar-18",
+      "type": "formal_ar",
+      "language": "ar",
+      "question": "متى يتطهر العقار المرهون إذا رسا مزاده على الحائز نفسه؟",
+      "expected_articles": [
+        1075
+      ],
+      "rank": 1,
+      "top_5": [
+        1075,
+        331,
+        1084,
+        1076,
+        1061
+      ],
+      "answerable": true
+    },
+    {
+      "id": "dev-eg-19",
+      "type": "dialect",
+      "language": "ar",
+      "question": "لو الدين نفسه ماينفعش يتحول لحد تاني ولا يتحجز عليه، ينفع يترهن؟",
+      "expected_articles": [
+        1125
+      ],
+      "rank": 2,
+      "top_5": [
+        239,
+        1125,
+        1104,
+        1082,
+        1057
+      ],
+      "answerable": true
+    }
+  ]
+}
